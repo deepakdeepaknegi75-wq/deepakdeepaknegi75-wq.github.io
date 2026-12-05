@@ -1,1 +1,57 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geme - Pi App</title>
+  <script src="https://minepi.com"></script>
+  <style>
+    body { font-family: sans-serif; text-align: center; background: #1e1035; color: white; padding: 30px 15px; }
+    .box { background: #2d194d; padding: 25px; border-radius: 15px; max-width: 400px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+    button { background: #f5a623; color: #1e1035; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin: 10px 5px; }
+    input { padding: 10px; font-size: 16px; width: 60%; border-radius: 8px; border: none; text-align: center; margin-top: 10px; }
+    #msg { margin-top: 15px; font-size: 18px; color: #ffd700; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎮 Geme App</h1>
+    <p id="user">Pi नेटवर्क में आपका स्वागत है!</p>
+    <button onclick="loginPi()">Pi से Login करें</button>
+    <hr style="border-color: #4a2c7a; margin: 20px 0;">
+    <h3>1 से 10 के बीच नंबर चुनें</h3>
+    <input type="number" id="guess" min="1" max="10" placeholder="1 - 10">
+    <br>
+    <button onclick="playGame()">चेक करें</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    const Pi = window.Pi;
+    Pi.init({ version: "2.0", sandbox: true });
+
+    async function loginPi() {
+      try {
+        const auth = await Pi.authenticate(['username'], function(payment) {});
+        document.getElementById('user').innerText = "नमस्ते, " + auth.user.username + "!";
+      } catch (err) {
+        document.getElementById('user').innerText = "Pi Browser में खोलें!";
+      }
+    }
+
+    const secret = Math.floor(Math.random() * 10) + 1;
+    function playGame() {
+      const val = Number(document.getElementById('guess').value);
+      const msg = document.getElementById('msg');
+      if (val === secret) {
+        msg.innerText = "🎉 बधाई हो! सही नंबर " + secret + " था!";
+      } else if (val < secret) {
+        msg.innerText = "⬆️ थोड़ा बड़ा नंबर चुनें!";
+      } else {
+        msg.innerText = "⬇️ थोड़ा छोटा नंबर चुनें!";
+      }
+    }
+  </script>
+</body>
+</html>
 
